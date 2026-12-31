@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>皮克斯記憶核心救援大作戰｜五年級數學第五單元</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.94); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-slate-800 flex items-center justify-center p-3 sm:p-6">
+
+  <!-- 主遊戲容器 -->
+  <div class="w-full max-w-4xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl overflow-hidden border-2 border-indigo-400/30">
+
+    <!-- 頂部皮克斯記憶總部控制台 -->
+    <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-950 text-white p-5 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="modeBadge" class="px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow">
+            🎬 四大題型分關卡救援任務
+          </span>
+          <span id="stageMistakeBadge" class="hidden px-3 py-1 rounded-full bg-rose-500/30 border border-rose-300/40 text-rose-100 font-extrabold text-xs">
+            本關錯題警戒：0 / 3 題
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="studentHeaderTag" class="px-3 py-1 rounded-full bg-white/10 text-indigo-200 font-bold text-xs sm:text-sm">
+            尚未登入探險員
+          </span>
+          <button type="button" onclick="openTeacherModal()"
+            class="px-3 py-1.5 rounded-xl bg-indigo-600/80 hover:bg-indigo-500 text-white font-bold text-xs transition cursor-pointer border border-indigo-400/40">
+            ⚙️ 老師試算表設定
+          </button>
+        </div>
+      </div>
+
+      <h1 id="stageTitle" class="text-lg sm:text-2xl font-black tracking-tight text-white mb-1">
+        記憶總部緊急警報！四大比例關卡封鎖了四位情緒夥伴！
+      </h1>
+      <p id="stageSubtitle" class="text-xs sm:text-sm text-indigo-200 mb-4">
+        每關依題型挑戰 5 題，單關錯滿 3 題即救援失敗並只能前進下一關！
+      </p>
+
+      <!-- 四位待營救夥伴陣列 -->
+      <div id="characterRosterGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3"></div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="p-5 sm:p-8">
+
+      <!-- ==================== 畫面 1：身分鎖定登入頁 ==================== -->
+      <section id="screenLogin" class="animate-pop">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="text-2xl sm:text-3xl">🧑‍🚀</span>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900">探險員身分登錄（單次作答鎖定）</h2>
+        </div>
+
+        <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 rounded-2xl mb-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+          <strong>任務說明：</strong>本單元分為四大題型關卡（每關 5 題，共 20 題，每題 5 分）：
+          <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm font-semibold text-slate-700">
+            <li><strong>第一關（比與比值）</strong> ➔ 營救「🌟 樂樂 Joy」</li>
+            <li><strong>第二關（相等與最簡單整數比）</strong> ➔ 營救「💧 憂憂 Sadness」</li>
+            <li><strong>第三關（比例式求未知數）</strong> ➔ 營救「🔥 怒怒 Anger」</li>
+            <li><strong>第四關（比例分配與生活應用）</strong> ➔ 營救「⚡ 阿焦 Anxiety」</li>
+          </ul>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-300 text-amber-900 p-4 rounded-2xl text-xs sm:text-sm mb-6 leading-relaxed">
+          ⚠️ <strong>闖關與成績規則：</strong>
+          1. 每關只要<strong>答錯滿 3 題</strong>即判定該角色救援失敗，無法重考本關，只能往下一關繼續前進。<br>
+          2. 本裝置<strong>每位學生僅有一次正式作答與回傳機會</strong>，登入開始後即鎖定身分。<br>
+          3. 四關結束並自動回傳成績後，若有答錯必須進入<strong>「錯題修復區」</strong>重新答對學會，才能解鎖<strong>「6 題隱藏練習關卡」</strong>！
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+          <div>
+            <label for="inputClass" class="block font-bold text-slate-700 text-sm mb-1.5">班級（例如：501）</label>
+            <input type="text" id="inputClass" placeholder="請輸入班級" maxlength="10"
+              class="w-full px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none font-bold text-base" />
+          </div>
+          <div>
+            <label for="inputSeat" class="block font-bold text-slate-700 text-sm mb-1.5">座號（兩位數，如 05）</label>
+            <input type="text" id="inputSeat" placeholder="請輸入座號" maxlength="4"
+              class="w-full px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none font-bold text-base" />
+          </div>
+          <div>
+            <label for="inputName" class="block font-bold text-slate-700 text-sm mb-1.5">姓名</label>
+            <input type="text" id="inputName" placeholder="請輸入真實姓名" maxlength="12"
+              class="w-full px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none font-bold text-base" />
+          </div>
+        </div>
+
+        <button type="button" onclick="startOfficialMission()"
+          class="w-full py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white font-black text-base sm:text-lg shadow-lg shadow-indigo-600/30 transition cursor-pointer">
+          🚀 鎖定身分，出發營救第一位夥伴「樂樂」！
+        </button>
+      </section>
+
+      <!-- ==================== 畫面 2：作答闖關區 ==================== -->
+      <section id="screenQuiz" class="hidden animate-pop">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="qCategory" class="px-3 py-1 rounded-xl bg-indigo-100 text-indigo-800 font-extrabold text-xs sm:text-sm">
+            題型重點
+          </span>
+          <span id="qCounter" class="font-black text-slate-500 text-sm">
+            本關第 1 / 5 題
+          </span>
+        </div>
+
+        <div id="qPrompt" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6 text-base sm:text-xl font-bold text-slate-900 leading-relaxed mb-5">
+          題目載入中...
+        </div>
+
+        <div id="optionsContainer" class="grid grid-cols-1 gap-3 mb-5"></div>
+
+        <div id="feedbackBox" class="hidden rounded-2xl p-4 sm:p-5 mb-5 leading-relaxed text-sm sm:text-base"></div>
+
+        <button type="button" id="btnSubmitAnswer" onclick="submitCurrentAnswer()"
+          class="w-full py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-base sm:text-lg shadow-md transition cursor-pointer">
+          確認送出答案
+        </button>
+        <button type="button" id="btnNextQuestion" onclick="goNextQuestion()"
+          class="hidden w-full py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black text-base sm:text-lg shadow-md transition cursor-pointer">
+          繼續下一題 ➡️
+        </button>
+      </section>
+
+      <!-- ==================== 畫面 3：單關營救結果過場 ==================== -->
+      <section id="screenStageSummary" class="hidden animate-pop text-center py-4">
+        <div id="stageSummaryEmoji" class="text-6xl sm:text-7xl mb-4">🎉🌟✨</div>
+        <h2 id="stageSummaryTitle" class="text-2xl sm:text-3xl font-black text-slate-900 mb-3">
+          營救成功！
+        </h2>
+        <p id="stageSummaryDesc" class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed mb-8 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          本關結果說明
+        </p>
+        <button type="button" id="btnProceedNextStage" onclick="proceedAfterStageSummary()"
+          class="w-full py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-base sm:text-lg shadow-lg transition cursor-pointer">
+          前往下一關 ➡️
+        </button>
+      </section>
+
+      <!-- ==================== 畫面 4：總結算 ＋ 錯題修復 ＋ 隱藏練習關卡 ==================== -->
+      <section id="screenResult" class="hidden animate-pop">
+        <div class="bg-gradient-to-br from-indigo-50 via-purple-50 to-amber-50 border-2 border-indigo-200 rounded-3xl p-6 text-center mb-5">
+          <div class="text-xs sm:text-sm font-black text-indigo-700 uppercase tracking-wider mb-1">
+            記憶總部救援任務・第一次正式成績結算
+          </div>
+          <div class="text-5xl sm:text-6xl font-black text-indigo-600 my-2">
+            <span id="finalScore">0</span> <span class="text-2xl">分</span>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mt-3">
+            <span id="statRescued" class="px-3.5 py-1.5 rounded-full bg-white font-extrabold text-xs sm:text-sm text-slate-800 shadow-sm">
+              救出角色：0 / 4 位
+            </span>
+            <span id="statCorrect" class="px-3.5 py-1.5 rounded-full bg-white font-extrabold text-xs sm:text-sm text-slate-800 shadow-sm">
+              總答對：0 / 20 題
+            </span>
+            <span id="statTime" class="px-3.5 py-1.5 rounded-full bg-white font-extrabold text-xs sm:text-sm text-slate-800 shadow-sm">
+              耗時：0 秒
+            </span>
+          </div>
+        </div>
+
+        <!-- 四關個別營救狀況總覽 -->
+        <div id="stageBreakdownBox" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
+
+        <!-- 回傳狀態提示 -->
+        <div id="syncStatusBox" class="rounded-2xl p-3.5 text-center font-bold text-sm mb-6 bg-sky-100 text-sky-900">
+          📡 正在將正式成績自動回傳至老師的 Google 試算表...
+        </div>
+
+        <!-- 若有錯題：強制先進入錯題修復區重新答題學會 -->
+        <div id="wrongGateSection" class="hidden">
+          <div class="bg-rose-50 border-l-4 border-rose-500 p-4 rounded-2xl mb-4 text-sm sm:text-base text-rose-950 leading-relaxed">
+            <strong>🛠️ 記憶核心修復室（錯題重練區）：</strong><br>
+            你在正式任務中共有 <strong id="wrongCountText" class="text-rose-600 text-lg">0</strong> 題答錯！必須進入錯題區<strong>重新答對每一題並看懂解析</strong>，學會所有觀念後，才能解鎖<strong>「隱藏練習關卡（6題）」</strong>重新挑戰一次喔！
+          </div>
+          <button type="button" onclick="startWrongReview()"
+            class="w-full py-4 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-base sm:text-lg shadow-lg transition cursor-pointer">
+            🔧 進入錯題修復區，把錯題全部學會！
+          </button>
+        </div>
+
+        <!-- 錯題全數學會後：解鎖隱藏練習關卡（6題） -->
+        <div id="bonusUnlockSection" class="hidden">
+          <div class="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-2xl mb-4 text-sm sm:text-base text-emerald-950 leading-relaxed">
+            <strong>🌟 隱藏練習關卡已解鎖！</strong><br>
+            太棒了！你已經把所有錯題都徹底學會了。現在可以啟動<strong>「隱藏特訓關卡（6題）」</strong>重新挑戰一次（每次重新挑戰都會從 48 題庫更換不同新題目，且不會覆蓋第一次正式成績）！
+          </div>
+          <button type="button" onclick="startHiddenChallenge()"
+            class="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-base sm:text-lg shadow-lg transition cursor-pointer">
+            🔥 啟動隱藏練習關卡（6題全新挑戰）
+          </button>
+        </div>
+
+        <!-- 隱藏練習關卡完成後的成績與換題再戰區 -->
+        <div id="hiddenSummarySection" class="hidden mt-4">
+          <div class="bg-purple-50 border-l-4 border-purple-600 p-4 rounded-2xl mb-4 text-sm sm:text-base text-purple-950 leading-relaxed">
+            <strong>🏆 隱藏特訓關卡完成！</strong><br>
+            本次 6 題特訓得分：<strong id="hiddenScoreText" class="text-purple-700 text-xl">0</strong> 分（答對 <strong id="hiddenCorrectText">0</strong> / 6 題）。<br>
+            <span id="poolStatusText" class="text-xs sm:text-sm font-semibold text-purple-800"></span>
+          </div>
+          <button type="button" onclick="startHiddenChallenge()"
+            class="w-full py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-base sm:text-lg shadow-lg transition cursor-pointer">
+            🔄 更換新題目，再挑戰一次隱藏關卡（6題）
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== 老師 Google 試算表／表單設定與一鍵匯出彈窗 ==================== -->
+  <div id="teacherModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-5 sm:p-8 shadow-2xl border-2 border-indigo-300 animate-pop my-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-4">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black text-slate-900">📊 老師專用：試算表自動回傳與一鍵匯出設定</h3>
+          <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">設定完成後可一鍵複製「已綁定試算表的完整網頁程式碼」，直接發給全班使用！</p>
+        </div>
+        <button type="button" onclick="closeTeacherModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-slate-600 cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <!-- 切換方式頁籤 -->
+      <div class="flex gap-2 mb-4 bg-slate-100 p-1.5 rounded-2xl">
+        <button type="button" id="tabBtnGas" onclick="switchTeacherTab('GAS')"
+          class="flex-1 py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm bg-indigo-600 text-white shadow transition cursor-pointer">
+          ⚡ 方式一：Google 試算表直連（最推薦・免找欄位代碼）
+        </button>
+        <button type="button" id="tabBtnForm" onclick="switchTeacherTab('FORM')"
+          class="flex-1 py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm text-slate-600 hover:text-slate-900 transition cursor-pointer">
+          📝 方式二：Google 表單預填連結解析
+        </button>
+      </div>
+
+      <div class="space-y-4 text-sm text-slate-700 leading-relaxed max-h-[62vh] overflow-y-auto pr-1">
+
+        <!-- 方式一：Google Apps Script 直連試算表 -->
+        <div id="teacherPanelGas" class="space-y-4">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-black text-emerald-950 text-base">步驟 1：複製接收腳本貼入 Google 試算表</span>
+              <button type="button" onclick="copyAppsScriptCode()"
+                class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black text-xs sm:text-sm shadow transition cursor-pointer flex items-center gap-1.5">
+                <span>📋 一鍵複製 Apps Script 程式碼</span>
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-emerald-900 mb-2">
+              開啟你的 Google 試算表 ➔ 點選上方選單<strong>「擴充功能」➔「Apps Script」</strong>➔ 清空原有內容並貼上複製的程式碼 ➔ 點選右上角<strong>「部署」➔「新增部署作業」</strong>（類型選「網頁應用程式」、誰可以存取選<strong>「所有人」</strong>）➔ 複製產生的<strong>網頁應用程式網址（以 <code class="bg-white px-1 rounded">/exec</code> 結尾）</strong>。
+            </p>
+            <textarea id="appsScriptPreview" readonly rows="5" onclick="this.select()"
+              class="w-full p-3 rounded-xl bg-slate-900 text-emerald-300 font-mono text-xs border border-slate-700 focus:outline-none"></textarea>
+          </div>
+
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 space-y-3">
+            <div class="font-black text-indigo-950 text-base">步驟 2：貼上網頁應用程式網址，生成已綁定的完整網頁</div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="gasUrlInput" placeholder="請貼上 https://script.google.com/macros/s/.../exec"
+                class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-indigo-200 focus:border-indigo-600 focus:outline-none text-xs sm:text-sm font-mono bg-white" />
+              <button type="button" onclick="applyGasUrlAndGenerateHtml()"
+                class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs sm:text-sm shadow transition cursor-pointer shrink-0">
+                ✨ 套用並產生完整程式碼
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 方式二：Google 表單預填連結 -->
+        <div id="teacherPanelForm" class="hidden space-y-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5">
+            <div class="font-black text-slate-900 text-base">步驟 1：建立 6 題簡答 Google 表單並取得預填連結</div>
+            <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm text-slate-700">
+              <li>新增 Google 表單並建立 <strong>6 個「簡答」題目</strong>，依序命名：<code class="bg-white border px-1 rounded">班級</code>、<code class="bg-white border px-1 rounded">座號</code>、<code class="bg-white border px-1 rounded">姓名</code>、<code class="bg-white border px-1 rounded">正式總分</code>、<code class="bg-white border px-1 rounded">各關救援與耗時</code>、<code class="bg-white border px-1 rounded">錯題題號</code>，並連結至試算表。</li>
+              <li>點擊表單右上角「⋮」➔「取得預先填入的連結」，在 6 題隨意填入 <code class="bg-white border px-1 rounded">1</code>~<code class="bg-white border px-1 rounded">6</code> 後按「取得連結」並複製網址。</li>
+            </ol>
+            <div class="flex flex-col sm:flex-row gap-2 pt-1">
+              <input type="text" id="prefillUrlInput" placeholder="https://docs.google.com/forms/d/e/.../viewform?usp=pp_url&entry.123=1..."
+                class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none text-xs sm:text-sm font-mono bg-white" />
+              <button type="button" onclick="parsePrefillUrl()"
+                class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs sm:text-sm shadow transition cursor-pointer shrink-0">
+                ✨ 解析表單並產生程式碼
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 步驟 3（共用）：一鍵複製已綁定試算表的完整可部署 HTML 程式碼 -->
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-black text-amber-950 text-base">🚀 步驟 3：匯出已綁定試算表的完整網頁程式碼</div>
+              <div id="bindingStatusBadge" class="text-xs font-bold text-amber-800 mt-0.5">
+                目前狀態：尚未綁定網址（套用上方網址後，下方程式碼會自動寫入你的專屬試算表設定）
+              </div>
+            </div>
+            <button type="button" onclick="copyFullDeployableHtml()"
+              class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-black text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center gap-1.5">
+              <span>📋 一鍵複製完整可部署 HTML 程式碼</span>
+            </button>
+          </div>
+          <p class="text-xs text-amber-900">
+            複製後在電腦新增一個文字檔，貼上全部內容並將檔名存成 <strong><code class="bg-white px-1.5 py-0.5 rounded">index.html</code></strong>（或上傳至 Netlify / GitHub Pages），把連結傳給學生即可自動收齊全班成績！
+          </p>
+          <textarea id="fullHtmlExportBox" readonly rows="4" onclick="this.select()"
+            class="w-full p-3 rounded-xl bg-slate-900 text-amber-200 font-mono text-xs border border-slate-700 focus:outline-none"
+            placeholder="點擊上方「套用並產生完整程式碼」或「一鍵複製完整可部署 HTML 程式碼」後，完整程式碼會顯示在此處（點擊可全選）..."></textarea>
+        </div>
+
+      </div>
+      <div class="mt-5 flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
+        <button type="button" onclick="resetLocalTestLock()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 font-bold text-xs transition cursor-pointer">
+          🧹 清除本機測試鎖定紀錄（老師測試用）
+        </button>
+        <button type="button" onclick="closeTeacherModal()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-sm cursor-pointer">
+          完成並關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 通用訊息提示框（取代 alert） ==================== -->
+  <div id="customToastModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-indigo-200 text-center animate-pop">
+      <div id="toastIcon" class="text-5xl mb-3">💡</div>
+      <h4 id="toastTitle" class="text-xl font-black text-slate-900 mb-2">系統提示</h4>
+      <p id="toastMessage" class="text-sm text-slate-600 leading-relaxed mb-5">訊息內容</p>
+      <button type="button" onclick="closeCustomToast()"
+        class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-base cursor-pointer">
+        我知道了
+      </button>
+    </div>
+  </div>
+
+  <script id="mainAppScript">
+    /*****************************************************************
+     * 【老師設定區】貼入 Google Apps Script 網址或 Google 表單網址
+     *****************************************************************/
+    let TEACHER_CONFIG = {
+      MODE: "GAS",
+      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz1uBtwJE7JsjWfUaN5MlCq9jhjvcWneYK3AshBvoMP2msol7Jx5d6kDweUISKyAwbScg/exec",
+      GOOGLE_FORM_ACTION: "",
+      FIELDS: {
+        className:   "entry.111111111",
+        seatNo:      "entry.222222222",
+        studentName: "entry.333333333",
+        score:       "entry.444444444",
+        stageDetail: "entry.555555555",
+        wrongIds:    "entry.666666666"
+      }
+    };
+
+    const APPS_SCRIPT_TEMPLATE = [
+      "function doPost(e) {",
+      "  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();",
+      "  if (sheet.getLastRow() === 0) {",
+      '    sheet.appendRow(["回傳時間", "班級", "座號", "姓名", "正式總分(滿分100)", "成功營救角色數", "作答耗時(秒)", "各關救援詳情", "錯題題號紀錄"]);',
+      "  }",
+      "  var data = JSON.parse(e.postData.contents);",
+      "  sheet.appendRow([",
+      "    new Date(),",
+      "    data.className,",
+      "    data.seatNo,",
+      "    data.studentName,",
+      "    data.score,",
+      '    data.rescuedCount + " / 4 位",',
+      "    data.durationSec,",
+      "    data.stageDetail,",
+      "    data.wrongIds",
+      "  ]);",
+      '  return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))',
+      "    .setMimeType(ContentService.MimeType.JSON);",
+      "}"
+    ].join("\n");
+
+    const CONFIG_STORAGE_KEY = "pixar_math_u5_teacher_cfg_v2";
+    const STORAGE_KEY = "pixar_math_u5_staged_official_v2";
+
+    // 四大題型分關卡設定
+    const STAGES = [
+      {
+        key: "RATIO_VALUE",
+        shortTitle: "第一關：比與比值",
+        fullTitle: "第一關：比與比值大門",
+        characterName: "樂樂 Joy",
+        characterEmoji: "🌟",
+        storyIntro: "找出正確的比與比值，解開樂樂的能量防護罩！"
+      },
+      {
+        key: "SIMPLIFY_EQUAL",
+        shortTitle: "第二關：相等與最簡比",
+        fullTitle: "第二關：最簡單整數比迷宮",
+        characterName: "憂憂 Sadness",
+        characterEmoji: "💧",
+        storyIntro: "化簡分數與小數比，帶領憂憂走出迷霧森林！"
+      },
+      {
+        key: "PROPORTION_UNKNOWN",
+        shortTitle: "第三關：比例式求未知數",
+        fullTitle: "第三關：比例式密碼鎖",
+        characterName: "怒怒 Anger",
+        characterEmoji: "🔥",
+        storyIntro: "算出比例式中的未知數 □，幫怒怒打開高溫閘門！"
+      },
+      {
+        key: "WORD_APPLICATION",
+        shortTitle: "第四關：比例分配與應用",
+        fullTitle: "第四關：記憶高塔總決戰",
+        characterName: "阿焦 Anxiety",
+        characterEmoji: "⚡",
+        storyIntro: "突破比例分配與生活綜合難題，救出最後一位夥伴阿焦！"
+      }
+    ];
+
+    // 48 道精選自上傳題庫（四大題型各 12 題）
+    const QUESTION_BANK = [
+      // === 第一關：比與比值 (12題) ===
+      { id: "RV01", stageKey: "RATIO_VALUE", category: "比與比值", prompt: "平安國小的學生人數是 1600 人，老師的人數是 96 人，老師人數對學生人數的比值是多少？", options: ["3/50", "50/3", "3/25", "6/100"], answer: "3/50", explanation: "96 ÷ 1600 ＝ 96/1600 ＝ 3/50。" },
+      { id: "RV02", stageKey: "RATIO_VALUE", category: "比與比值", prompt: "媽媽把 1200 元分給兄弟兩人，哥哥分得 800 元，哥哥對弟弟分得錢數的比值是多少？", options: ["2", "1/2", "3/2", "2/3"], answer: "2", explanation: "弟弟分得 1200 － 800 ＝ 400 元，800 ÷ 400 ＝ 2。" },
+      { id: "RV03", stageKey: "RATIO_VALUE", category: "比與比值", prompt: "一盒煎餅有 25 個，其中 10 個是花生口味煎餅，花生口味個數對整盒個數的比值是多少？", options: ["2/5", "5/2", "2/3", "10/15"], answer: "2/5", explanation: "10 ÷ 25 ＝ 10/25 ＝ 2/5（或 0.4）。" },
+      { id: "RV04", stageKey: "RATIO_VALUE", category: "比與比值", prompt: "超商舉辦環保回收活動，每 2 公斤的廢電池可以換 32 元購物抵用金，廢電池重量對購物抵用金的比值是多少？", options: ["1/16", "16", "2/30", "1/8"], answer: "1/16", explanation: "2 ÷ 32 ＝ 1/16（或 0.0625）。" },
+      { id: "RV05", stageKey: "RATIO_VALUE", category: "比與比值", prompt: "前進國小全校人數有 1200 人，女生人數有 720 人，女生人數對全校人數的比值是多少？", options: ["3/5", "5/3", "2/5", "3/2"], answer: "3/5", explanation: "720 ÷ 1200 ＝ 720/1200 ＝ 3/5（或 0.6）。" },
+      { id: "RV06", stageKey: "RATIO_VALUE", category: "比與比值", prompt: "10 公升的水銀重 136 公斤，水銀的重量對水銀的液量比值是多少？", options: ["68/5", "5/68", "10/136", "13.2"], answer: "68/5", explanation: "136 ÷ 10 ＝ 68/5（或 13.6）。" },
+      { id: "RV07", stageKey: "RATIO_VALUE", category: "比與比值", prompt: "袋子裡全部有 52 顆球，其中 39 顆是紅球，紅球數量對全部球數量的比值是多少？", options: ["3/4", "4/3", "1/4", "3/1"], answer: "3/4", explanation: "39 ÷ 52 ＝ 39/52 ＝ 3/4（或 0.75）。" },
+      { id: "RV08", stageKey: "RATIO_VALUE", category: "比與比值", prompt: "六年甲班有 17 個男學生和 20 個女學生，女學生人數對全班人數的比值是多少？", options: ["20/37", "17/37", "20/17", "17/20"], answer: "20/37", explanation: "全班共有 17 ＋ 20 ＝ 37 人，女學生對全班比值 ＝ 20 ÷ 37 ＝ 20/37。" },
+      { id: "RV09", stageKey: "RATIO_VALUE", category: "比與比值", prompt: "超商泡麵特價，5 包泡麵賣 39 元，泡麵價錢對包數的比值是多少？", options: ["7.8", "5/39", "0.78", "8.2"], answer: "7.8", explanation: "39 ÷ 5 ＝ 39/5 ＝ 7.8。" },
+      { id: "RV10", stageKey: "RATIO_VALUE", category: "比與比值", prompt: "有一個半徑 50 公分的圓，圓周長和半徑的比值是多少？（圓周率 ＝ 3.14）", options: ["6.28", "3.14", "2", "1.57"], answer: "6.28", explanation: "圓周長 ＝ 50 × 2 × 3.14 ＝ 314 公分，314 ÷ 50 ＝ 6.28。" },
+      { id: "RV11", stageKey: "RATIO_VALUE", category: "比與比值", prompt: "小毅在超商買了 50 杯咖啡，其中 35 杯是美式咖啡，15 杯是拿鐵咖啡，請問拿鐵咖啡數量對全部咖啡數量的比值是多少？", options: ["0.3", "0.7", "1.4", "3.3"], answer: "0.3", explanation: "15 ÷ 50 ＝ 3/10 ＝ 0.3。" },
+      { id: "RV12", stageKey: "RATIO_VALUE", category: "比與比值", prompt: "光日咖啡店的一杯咖啡售價是 90 元，一瓶果汁售價是 45 元，果汁售價對咖啡售價的比值是多少？", options: ["1/2", "1/3", "2", "3"], answer: "1/2", explanation: "45 ÷ 90 ＝ 45/90 ＝ 1/2。" },
+
+      // === 第二關：相等與最簡比 (12題) ===
+      { id: "SE01", stageKey: "SIMPLIFY_EQUAL", category: "相等的比", prompt: "秋水堂老闆調出四杯咖啡牛奶，黑咖啡和牛奶的用量比分別是：(甲) 3：7、(乙) 15：10、(丙) 7：21、(丁) 6：14。哪兩杯咖啡牛奶的味道相同？", options: ["甲和丁", "甲和乙", "乙和丙", "丙和丁"], answer: "甲和丁", explanation: "(丁) 6：14 同除以 2 ＝ 3：7，與 (甲) 3：7 相等。" },
+      { id: "SE02", stageKey: "SIMPLIFY_EQUAL", category: "最簡單整數比", prompt: "30 元可以買到 9 枝鉛筆，價錢對鉛筆數的最簡單整數比是多少？", options: ["10：3", "3：10", "30：9", "15：3"], answer: "10：3", explanation: "30：9 前後項同除以最大公因數 3 ＝ 10：3。" },
+      { id: "SE03", stageKey: "SIMPLIFY_EQUAL", category: "最簡單整數比", prompt: "把 9.6：8.4 化為最簡單整數比是多少？", options: ["8：7", "96：84", "16：14", "48：42"], answer: "8：7", explanation: "先同乘以 10 成 96：84，再同除以 12 ＝ 8：7。" },
+      { id: "SE04", stageKey: "SIMPLIFY_EQUAL", category: "最簡單整數比", prompt: "把 2/5：5/6 化為最簡單整數比是多少？", options: ["12：25", "2：5", "5：6", "10：30"], answer: "12：25", explanation: "同乘以分母最小公倍數 30：(2/5 × 30)：(5/6 × 30) ＝ 12：25。" },
+      { id: "SE05", stageKey: "SIMPLIFY_EQUAL", category: "最簡單整數比", prompt: "大德用 12 公升的黃色油漆和 16 公升的藍色油漆調製成綠色油漆，黃色油漆對藍色油漆的最簡單整數比是多少？", options: ["3：4", "4：3", "6：8", "2：3"], answer: "3：4", explanation: "12：16 同除以 4 ＝ 3：4。" },
+      { id: "SE06", stageKey: "SIMPLIFY_EQUAL", category: "最簡單整數比", prompt: "有一張海報長 135 公分、寬 95 公分，這張海報的長對寬化為最簡單整數比是多少？", options: ["27：19", "19：27", "135：95", "25：19"], answer: "27：19", explanation: "135：95 同除以 5 ＝ 27：19。" },
+      { id: "SE07", stageKey: "SIMPLIFY_EQUAL", category: "最簡單整數比", prompt: "一片餅乾重 8.4 公克，一條蛋捲重 12.4 公克，餅乾對蛋捲的重量比化為最簡單整數比是多少？", options: ["21：31", "84：124", "42：62", "21：32"], answer: "21：31", explanation: "8.4：12.4 ＝ 84：124，同除以 4 ＝ 21：31。" },
+      { id: "SE08", stageKey: "SIMPLIFY_EQUAL", category: "最簡單整數比", prompt: "一瓶汽水有 2 1/3 公升，一盒鮮奶有 1 公升，汽水對鮮奶的容量比化為最簡單整數比是多少？", options: ["7：3", "3：7", "2：1", "7：1"], answer: "7：3", explanation: "2 1/3：1 ＝ 7/3：1，同乘以 3 ＝ 7：3。" },
+      { id: "SE09", stageKey: "SIMPLIFY_EQUAL", category: "最簡單整數比", prompt: "把 1 4/7：6 3/5 化為最簡單整數比是多少？", options: ["5：21", "11：33", "55：231", "7：35"], answer: "5：21", explanation: "11/7：33/5 同乘以 35 ＝ 55：231，再同除以 11 ＝ 5：21。" },
+      { id: "SE10", stageKey: "SIMPLIFY_EQUAL", category: "相等的比", prompt: "下面哪一個比和 15：10 相等？", options: ["30：20", "68：30", "20：30", "85：50"], answer: "30：20", explanation: "15：10 化簡為 3：2；30：20 化簡也是 3：2。" },
+      { id: "SE11", stageKey: "SIMPLIFY_EQUAL", category: "最簡單整數比", prompt: "3/2 和 2 2/3 的最簡單整數比是多少？", options: ["9：16", "16：9", "5：8", "14：5"], answer: "9：16", explanation: "3/2：8/3 同乘以 6 ＝ 9：16。" },
+      { id: "SE12", stageKey: "SIMPLIFY_EQUAL", category: "相等的比", prompt: "小蓉調製四杯豆漿紅茶，紅茶與豆漿的用量比如下，請問哪一杯的味道與其他三杯不同？", options: ["2：8", "8：20", "6：15", "4：10"], answer: "2：8", explanation: "8：20、6：15、4：10 化簡後都是 2：5，只有 2：8 化簡為 1：4。" },
+
+      // === 第三關：比例式求未知數 (12題) ===
+      { id: "PU01", stageKey: "PROPORTION_UNKNOWN", category: "求未知數", prompt: "算算看，如果 42：□ ＝ 21：30，那麼 □ 是多少？", options: ["60", "15", "21", "84"], answer: "60", explanation: "42 是 21 的 2 倍，所以 □ ＝ 30 × 2 ＝ 60。" },
+      { id: "PU02", stageKey: "PROPORTION_UNKNOWN", category: "求未知數", prompt: "算算看，0.4：1.6 ＝ □：48，□ 是多少？", options: ["12", "192", "16", "8"], answer: "12", explanation: "48 ÷ 1.6 ＝ 30，□ ＝ 0.4 × 30 ＝ 12。" },
+      { id: "PU03", stageKey: "PROPORTION_UNKNOWN", category: "求未知數", prompt: "算算看，35：□ ＝ 5：14，□ 是多少？", options: ["98", "70", "49", "84"], answer: "98", explanation: "35 ÷ 5 ＝ 7，□ ＝ 14 × 7 ＝ 98。" },
+      { id: "PU04", stageKey: "PROPORTION_UNKNOWN", category: "求未知數", prompt: "算算看，7：4 ＝ □：28，□ 是多少？", options: ["49", "16", "42", "56"], answer: "49", explanation: "28 ÷ 4 ＝ 7，□ ＝ 7 × 7 ＝ 49。" },
+      { id: "PU05", stageKey: "PROPORTION_UNKNOWN", category: "求未知數", prompt: "算算看，16：13 ＝ □：52，□ 是多少？", options: ["64", "52", "48", "39"], answer: "64", explanation: "52 ÷ 13 ＝ 4，□ ＝ 16 × 4 ＝ 64。" },
+      { id: "PU06", stageKey: "PROPORTION_UNKNOWN", category: "求未知數", prompt: "算算看，3：5 ＝ □：125，□ 是多少？", options: ["75", "25", "45", "100"], answer: "75", explanation: "125 ÷ 5 ＝ 25，□ ＝ 3 × 25 ＝ 75。" },
+      { id: "PU07", stageKey: "PROPORTION_UNKNOWN", category: "求未知數", prompt: "算算看，7：□ ＝ 63：81，□ 是多少？", options: ["9", "7", "11", "8"], answer: "9", explanation: "63 ÷ 7 ＝ 9，所以 □ ＝ 81 ÷ 9 ＝ 9。" },
+      { id: "PU08", stageKey: "PROPORTION_UNKNOWN", category: "求未知數", prompt: "算算看，3.4：6 ＝ □：30，□ 是多少？", options: ["17", "15", "18", "14"], answer: "17", explanation: "30 ÷ 6 ＝ 5，□ ＝ 3.4 × 5 ＝ 17。" },
+      { id: "PU09", stageKey: "PROPORTION_UNKNOWN", category: "求未知數", prompt: "算算看，9：28 ＝ 36：□，□ 是多少？", options: ["112", "84", "96", "108"], answer: "112", explanation: "36 ÷ 9 ＝ 4，□ ＝ 28 × 4 ＝ 112。" },
+      { id: "PU10", stageKey: "PROPORTION_UNKNOWN", category: "求未知數", prompt: "算算看，1.8：2.5 ＝ □：10，□ 是多少？", options: ["7.2", "4.5", "6.4", "8.2"], answer: "7.2", explanation: "10 ÷ 2.5 ＝ 4，□ ＝ 1.8 × 4 ＝ 7.2。" },
+      { id: "PU11", stageKey: "PROPORTION_UNKNOWN", category: "求未知數", prompt: "算算看，2.8：1.6 ＝ 14：□，□ 是多少？", options: ["8", "5", "7", "10"], answer: "8", explanation: "14 ÷ 2.8 ＝ 5，□ ＝ 1.6 × 5 ＝ 8。" },
+      { id: "PU12", stageKey: "PROPORTION_UNKNOWN", category: "求未知數", prompt: "4：7 ＝ 8：14 ＝ 12：■ ＝ ●：28，那麼 ■ ＋ ● ＝ ？", options: ["37", "21", "36", "40"], answer: "37", explanation: "■ ＝ 21，● ＝ 16，21 ＋ 16 ＝ 37。" },
+
+      // === 第四關：比例分配與生活綜合應用 (12題) ===
+      { id: "WA01", stageKey: "WORD_APPLICATION", category: "比例分配", prompt: "60 平方公尺的花圃分為甲、乙兩區，甲區面積對乙區面積的比是 2：3，甲、乙兩區的面積各是多少平方公尺？", options: ["甲區 24 平方公尺，乙區 36 平方公尺", "甲區 20 平方公尺，乙區 40 平方公尺", "甲區 30 平方公尺，乙區 30 平方公尺", "甲區 12 平方公尺，乙區 18 平方公尺"], answer: "甲區 24 平方公尺，乙區 36 平方公尺", explanation: "2 ＋ 3 ＝ 5，甲：60 × 2/5 ＝ 24，乙：60 × 3/5 ＝ 36。" },
+      { id: "WA02", stageKey: "WORD_APPLICATION", category: "比例分配", prompt: "永哲和小聰分別出了 55 元、80 元，合買 243 顆彈珠，若按照出錢金額比例分配，永哲可以分得多少顆彈珠？", options: ["99 顆", "144 顆", "108 顆", "81 顆"], answer: "99 顆", explanation: "55：80 ＝ 11：16，243 × 11/(11＋16) ＝ 99 顆。" },
+      { id: "WA03", stageKey: "WORD_APPLICATION", category: "周長與面積比", prompt: "一個周長是 390 公尺的長方形沙坑，已知長對寬的比是 8：5，這個沙坑的面積是多少平方公尺？", options: ["9000 平方公尺", "36000 平方公尺", "4500 平方公尺", "18000 平方公尺"], answer: "9000 平方公尺", explanation: "長＋寬 ＝ 390 ÷ 2 ＝ 195 公尺，長 120、寬 75，面積 ＝ 120 × 75 ＝ 9000。" },
+      { id: "WA04", stageKey: "WORD_APPLICATION", category: "比例調配", prompt: "食鹽水中，食鹽對食鹽水的重量比是 3：20。如果想調配 2000 公克的食鹽水，需要多少公克的食鹽？", options: ["300 公克", "600 公克", "1700 公克", "150 公克"], answer: "300 公克", explanation: "3：20 ＝ □：2000，□ ＝ 300 公克。" },
+      { id: "WA05", stageKey: "WORD_APPLICATION", category: "比例變化", prompt: "在 420 毫升的柳橙汁中，柳橙原汁對水的比是 4：3。加入 100 毫升的水後，柳橙原汁對水的最簡單整數比是多少？", options: ["6：7", "4：4", "24：18", "3：4"], answer: "6：7", explanation: "原本原汁 240 毫升、水 180 毫升；加水後水變 280 毫升，240：280 ＝ 6：7。" },
+      { id: "WA06", stageKey: "WORD_APPLICATION", category: "兩數相差", prompt: "甲數對乙數的比是 2：13，若乙數是 65，那麼甲、乙兩數相差多少？", options: ["55", "10", "75", "50"], answer: "55", explanation: "甲數 ＝ 10，65 － 10 ＝ 55。" },
+      { id: "WA07", stageKey: "WORD_APPLICATION", category: "幾何面積比", prompt: "有 A、B 兩個長方形，長的比為 3：5，寬的比為 4：7，請問兩個長方形的面積比為何？", options: ["12：35", "7：12", "3：7", "15：28"], answer: "12：35", explanation: "面積比 ＝ (3 × 4)：(5 × 7) ＝ 12：35。" },
+      { id: "WA08", stageKey: "WORD_APPLICATION", category: "比例分配", prompt: "上倫國小六年級有學生 320 人，已知男生對女生的人數比是 9：7，男、女生各有多少人？", options: ["男生 180 人，女生 140 人", "男生 160 人，女生 160 人", "男生 200 人，女生 120 人", "男生 140 人，女生 180 人"], answer: "男生 180 人，女生 140 人", explanation: "320 × 9/16 ＝ 180 人，320 × 7/16 ＝ 140 人。" },
+      { id: "WA09", stageKey: "WORD_APPLICATION", category: "比例變化", prompt: "土風舞表演，男生和女生共有 189 人，且男生人數對女生人數的比是 5：4。如果女生人數不變，且男生人數對女生人數的比變成 4：3，男生要增加多少人？", options: ["7 人", "12 人", "105 人", "112 人"], answer: "7 人", explanation: "原本男 105 人、女 84 人；比變 4：3 時男 112 人，需增加 112 － 105 ＝ 7 人。" },
+      { id: "WA10", stageKey: "WORD_APPLICATION", category: "比與時間", prompt: "從家裡到學校的時間對從家裡到公園的時間比是 13：6，從家裡到學校要花 10 分 50 秒，從家裡到公園要花幾分鐘？", options: ["5 分鐘", "6 分鐘", "10 分鐘", "4 分鐘"], answer: "5 分鐘", explanation: "10 分 50 秒 ＝ 650 秒，650 ÷ 13 × 6 ＝ 300 秒 ＝ 5 分鐘。" },
+      { id: "WA11", stageKey: "WORD_APPLICATION", category: "比例分配", prompt: "無尾熊清醒時間對睡眠時間的比是 1：5，一天 24 小時中，無尾熊清醒時間和睡眠時間各是幾小時？", options: ["清醒 4 小時，睡眠 20 小時", "清醒 6 小時，睡眠 18 小時", "清醒 5 小時，睡眠 19 小時", "清醒 3 小時，睡眠 21 小時"], answer: "清醒 4 小時，睡眠 20 小時", explanation: "清醒 24 × 1/6 ＝ 4 小時，睡眠 24 × 5/6 ＝ 20 小時。" },
+      { id: "WA12", stageKey: "WORD_APPLICATION", category: "比與面積", prompt: "把 3 公尺的鐵絲按 7：3 分成兩段，再把兩段鐵絲摺成正方形，面積的比為何？", options: ["49：9", "7：3", "14：6", "10：6"], answer: "49：9", explanation: "邊長比等於周長比 7：3，面積比為 7²：3² ＝ 49：9。" }
+    ];
+
+    let state = {
+      mode: "LOGIN",
+      student: null,
+      currentStageIndex: 0,
+      stageStatuses: STAGES.map(() => ({ status: "LOCKED", correct: 0, wrong: 0 })),
+      questions: [],
+      currentIndex: 0,
+      selectedOption: null,
+      answeredCurrent: false,
+      startTime: 0,
+      officialResults: [],
+      wrongQueue: [],
+      hiddenCorrect: 0,
+      usedHiddenIds: [],
+      hiddenRound: 0
+    };
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showCustomToast(title, msg, icon = "💡") {
+      document.getElementById("toastIcon").textContent = icon;
+      document.getElementById("toastTitle").textContent = title;
+      document.getElementById("toastMessage").textContent = msg;
+      document.getElementById("customToastModal").classList.remove("hidden");
+    }
+
+    function closeCustomToast() {
+      document.getElementById("customToastModal").classList.add("hidden");
+    }
+
+    // 通用相容複製函式（支援 iFrame 與各瀏覽器）
+    function copyTextSafely(text, targetTextareaId, successTitle, successMsg) {
+      const textarea = document.getElementById(targetTextareaId);
+      if (textarea) {
+        textarea.value = text;
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
+      }
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (err) {
+        copied = false;
+      }
+      if (copied) {
+        showCustomToast(successTitle, successMsg, "✅");
+      } else {
+        showCustomToast("已為您全選程式碼", "請直接按下鍵盤 Ctrl+C（Mac 為 Cmd+C）即可複製完整程式碼！", "📋");
+      }
+    }
+
+    function switchTeacherTab(tab) {
+      const isGas = tab === "GAS";
+      document.getElementById("teacherPanelGas").classList.toggle("hidden", !isGas);
+      document.getElementById("teacherPanelForm").classList.toggle("hidden", isGas);
+      document.getElementById("tabBtnGas").className = isGas
+        ? "flex-1 py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm bg-indigo-600 text-white shadow transition cursor-pointer"
+        : "flex-1 py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm text-slate-600 hover:text-slate-900 transition cursor-pointer";
+      document.getElementById("tabBtnForm").className = !isGas
+        ? "flex-1 py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm bg-indigo-600 text-white shadow transition cursor-pointer"
+        : "flex-1 py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm text-slate-600 hover:text-slate-900 transition cursor-pointer";
+    }
+
+    function openTeacherModal() {
+      document.getElementById("appsScriptPreview").value = APPS_SCRIPT_TEMPLATE;
+      if (TEACHER_CONFIG.APPS_SCRIPT_URL) {
+        document.getElementById("gasUrlInput").value = TEACHER_CONFIG.APPS_SCRIPT_URL;
+      }
+      updateBindingStatusUI();
+      document.getElementById("teacherModal").classList.remove("hidden");
+    }
+
+    function closeTeacherModal() {
+      document.getElementById("teacherModal").classList.add("hidden");
+    }
+
+    function copyAppsScriptCode() {
+      copyTextSafely(
+        APPS_SCRIPT_TEMPLATE,
+        "appsScriptPreview",
+        "已複製 Apps Script 程式碼！",
+        "請切換到 Google 試算表的「擴充功能 ➔ Apps Script」，全選貼上並部署為「網頁應用程式（誰可以存取：所有人）」！"
+      );
+    }
+
+    function updateBindingStatusUI() {
+      const badge = document.getElementById("bindingStatusBadge");
+      if (TEACHER_CONFIG.MODE === "GAS" && TEACHER_CONFIG.APPS_SCRIPT_URL) {
+        badge.className = "text-xs font-extrabold text-emerald-700 mt-0.5";
+        badge.textContent = `✅ 已綁定 Google 試算表直連網址：${TEACHER_CONFIG.APPS_SCRIPT_URL.slice(0, 48)}...`;
+      } else if (TEACHER_CONFIG.MODE === "FORM" && TEACHER_CONFIG.GOOGLE_FORM_ACTION) {
+        badge.className = "text-xs font-extrabold text-emerald-700 mt-0.5";
+        badge.textContent = `✅ 已綁定 Google 表單回傳網址：${TEACHER_CONFIG.GOOGLE_FORM_ACTION.slice(0, 48)}...`;
+      } else {
+        badge.className = "text-xs font-bold text-amber-800 mt-0.5";
+        badge.textContent = "⚠️ 目前狀態：尚未綁定網址（套用上方網址後，下方程式碼會自動寫入你的專屬試算表設定）";
+      }
+    }
+
+    function buildFullDeployableHtml() {
+      const docClone = document.documentElement.cloneNode(true);
+      const modal = docClone.querySelector("#teacherModal");
+      if (modal) modal.classList.add("hidden");
+      const toast = docClone.querySelector("#customToastModal");
+      if (toast) toast.classList.add("hidden");
+      const loginSec = docClone.querySelector("#screenLogin");
+      if (loginSec) loginSec.classList.remove("hidden");
+      ["screenQuiz", "screenStageSummary", "screenResult"].forEach(id => {
+        const el = docClone.querySelector("#" + id);
+        if (el) el.classList.add("hidden");
+      });
+      const exportBox = docClone.querySelector("#fullHtmlExportBox");
+      if (exportBox) exportBox.value = "";
+      const gasPreview = docClone.querySelector("#appsScriptPreview");
+      if (gasPreview) gasPreview.value = "";
+
+      const scriptEl = docClone.querySelector("#mainAppScript");
+      if (scriptEl) {
+        const configRegex = /let TEACHER_CONFIG = \{[\s\S]*?\n    \};/;
+        const newConfigBlock = `let TEACHER_CONFIG = ${JSON.stringify(TEACHER_CONFIG, null, 6).replace(/\n\}$/, "\n    }")};`;
+        scriptEl.textContent = scriptEl.textContent.replace(configRegex, newConfigBlock);
+      }
+      return "<!DOCTYPE html>\n" + docClone.outerHTML;
+    }
+
+    function applyGasUrlAndGenerateHtml() {
+      const urlStr = document.getElementById("gasUrlInput").value.trim();
+      if (!urlStr.startsWith("https://script.google.com/")) {
+        showCustomToast("網址格式提醒", "請貼上正確的 Google Apps Script 網頁應用程式網址（以 https://script.google.com/.../exec 開頭）。", "⚠️");
+        return;
+      }
+      TEACHER_CONFIG.MODE = "GAS";
+      TEACHER_CONFIG.APPS_SCRIPT_URL = urlStr;
+      try {
+        localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(TEACHER_CONFIG));
+      } catch (e) {}
+
+      updateBindingStatusUI();
+      document.getElementById("fullHtmlExportBox").value = buildFullDeployableHtml();
+      showCustomToast("試算表直連已套用！", "已將你的試算表網址寫入完整網頁程式碼中，請點擊「📋 一鍵複製完整可部署 HTML 程式碼」匯出存檔！", "🎉");
+    }
+
+    function parsePrefillUrl() {
+      const urlStr = document.getElementById("prefillUrlInput").value.trim();
+      try {
+        const url = new URL(urlStr);
+        const actionUrl = `${url.origin}${url.pathname.replace("/viewform", "/formResponse")}`;
+        const entries = [];
+        url.searchParams.forEach((val, key) => {
+          if (key.startsWith("entry.")) entries.push(key);
+        });
+        if (entries.length < 6) {
+          showCustomToast("欄位數量不足", `只偵測到 ${entries.length} 個 entry 欄位，請確認 Google 表單有建立 6 個簡答題並都填入預設值！`, "⚠️");
+          return;
+        }
+        TEACHER_CONFIG.MODE = "FORM";
+        TEACHER_CONFIG.GOOGLE_FORM_ACTION = actionUrl;
+        TEACHER_CONFIG.FIELDS = {
+          className: entries[0],
+          seatNo: entries[1],
+          studentName: entries[2],
+          score: entries[3],
+          stageDetail: entries[4],
+          wrongIds: entries[5]
+        };
+        try {
+          localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(TEACHER_CONFIG));
+        } catch (e) {}
+
+        updateBindingStatusUI();
+        document.getElementById("fullHtmlExportBox").value = buildFullDeployableHtml();
+        showCustomToast("Google 表單解析成功！", "已將表單網址與 6 個欄位代碼寫入完整網頁程式碼中，請點擊下方按鈕一鍵複製匯出！", "🎉");
+      } catch (e) {
+        showCustomToast("網址格式錯誤", "請貼上完整的 Google 表單「預先填入的連結」（以 https://docs.google.com/forms/... 開頭）。", "❌");
+      }
+    }
+
+    function copyFullDeployableHtml() {
+      const fullCode = buildFullDeployableHtml();
+      copyTextSafely(
+        fullCode,
+        "fullHtmlExportBox",
+        "已複製完整可部署網頁程式碼！",
+        "請在電腦開啟記事本貼上全部內容，另存新檔為「index.html」（編碼選 UTF-8），上傳到 Netlify 或 GitHub Pages 即可讓全班使用！"
+      );
+    }
+
+    function resetLocalTestLock() {
+      localStorage.removeItem(STORAGE_KEY);
+      showCustomToast("已清除本機測試紀錄", "本機的學生作答鎖定紀錄已清除，重新整理網頁即可重新測試登入與送出成績！", "🧹");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        const savedCfg = localStorage.getItem(CONFIG_STORAGE_KEY);
+        if (savedCfg) {
+          const parsedCfg = JSON.parse(savedCfg);
+          if (parsedCfg && (parsedCfg.APPS_SCRIPT_URL || parsedCfg.GOOGLE_FORM_ACTION)) {
+            TEACHER_CONFIG = { ...TEACHER_CONFIG, ...parsedCfg };
+          }
+        }
+      } catch (e) {}
+
+      renderCharacterRoster();
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY);
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw);
+          if (parsed && parsed.student && parsed.completed) {
+            restoreLockedRecord(parsed);
+          }
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    });
+
+    function renderCharacterRoster() {
+      const container = document.getElementById("characterRosterGrid");
+      if (!container) return;
+      container.innerHTML = "";
+      STAGES.forEach((st, idx) => {
+        const statusObj = state.stageStatuses[idx];
+        let badgeHtml = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-slate-300">待營救</span>`;
+        let borderClass = "border-white/15 bg-white/5 opacity-80";
+
+        if (statusObj.status === "ACTIVE") {
+          badgeHtml = `<span class="text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 animate-pulse">營救中</span>`;
+          borderClass = "border-amber-400 bg-amber-500/20 shadow-lg";
+        } else if (statusObj.status === "RESCUED") {
+          badgeHtml = `<span class="text-[11px] font-black px-2 py-0.5 rounded-full bg-emerald-400 text-slate-950">✅ 已救出</span>`;
+          borderClass = "border-emerald-400 bg-emerald-500/20";
+        } else if (statusObj.status === "FAILED") {
+          badgeHtml = `<span class="text-[11px] font-black px-2 py-0.5 rounded-full bg-rose-500 text-white">❌ 錯滿3題</span>`;
+          borderClass = "border-rose-500/70 bg-rose-500/15 opacity-75";
+        }
+
+        const card = document.createElement("div");
+        card.className = `rounded-2xl p-2.5 sm:p-3 border transition-all flex flex-col items-center text-center ${borderClass}`;
+        card.innerHTML = `
+          <div class="text-2xl sm:text-3xl mb-1">${st.characterEmoji}</div>
+          <div class="text-xs sm:text-sm font-black text-white">${st.characterName}</div>
+          <div class="text-[11px] text-indigo-200 font-semibold mb-1.5">${st.shortTitle}</div>
+          ${badgeHtml}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function updateHeaderStudent() {
+      if (!state.student) return;
+      document.getElementById("studentHeaderTag").textContent =
+        `🔒 ${state.student.className}班 ${state.student.seatNo}號 ${state.student.studentName}`;
+    }
+
+    function switchScreen(screenId) {
+      ["screenLogin", "screenQuiz", "screenStageSummary", "screenResult"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(screenId).classList.remove("hidden");
+    }
+
+    function startOfficialMission() {
+      const existing = localStorage.getItem(STORAGE_KEY);
+      if (existing) {
+        try {
+          const parsed = JSON.parse(existing);
+          if (parsed && parsed.completed) {
+            showCustomToast("身分已鎖定", "此裝置已完成正式作答並鎖定身分，無法重複測驗或切換身分！", "🔒");
+            restoreLockedRecord(parsed);
+            return;
+          }
+        } catch (e) {}
+      }
+
+      const className = document.getElementById("inputClass").value.trim();
+      const seatNo = document.getElementById("inputSeat").value.trim();
+      const studentName = document.getElementById("inputName").value.trim();
+
+      if (!className || !seatNo || !studentName) {
+        showCustomToast("資料未填寫完整", "請完整輸入「班級、座號、姓名」才能啟動記憶總部救援任務喔！", "⚠️");
+        return;
+      }
+
+      state.student = { className, seatNo, studentName };
+      state.mode = "OFFICIAL";
+      state.currentStageIndex = 0;
+      state.officialResults = [];
+      state.startTime = Date.now();
+      state.stageStatuses = STAGES.map(() => ({ status: "LOCKED", correct: 0, wrong: 0 }));
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          student: state.student,
+          completed: false
+        }));
+      } catch (e) {}
+
+      updateHeaderStudent();
+      beginStage(0);
+    }
+
+    function beginStage(stageIdx) {
+      state.currentStageIndex = stageIdx;
+      state.stageStatuses[stageIdx].status = "ACTIVE";
+      state.stageStatuses[stageIdx].correct = 0;
+      state.stageStatuses[stageIdx].wrong = 0;
+
+      const stage = STAGES[stageIdx];
+      const stagePool = QUESTION_BANK.filter(q => q.stageKey === stage.key);
+      state.questions = shuffle(stagePool).slice(0, 5);
+      state.currentIndex = 0;
+
+      renderCharacterRoster();
+      updateStageHeaderUI();
+      switchScreen("screenQuiz");
+      renderQuestion();
+    }
+
+    function updateStageHeaderUI() {
+      const stage = STAGES[state.currentStageIndex];
+      const statusObj = state.stageStatuses[state.currentStageIndex];
+      document.getElementById("modeBadge").textContent = `🎬 第 ${state.currentStageIndex + 1} / 4 關｜${stage.shortTitle}`;
+      document.getElementById("stageTitle").textContent = `${stage.characterEmoji} 營救目標：${stage.characterName}（${stage.fullTitle}）`;
+      document.getElementById("stageSubtitle").textContent = stage.storyIntro;
+
+      const badge = document.getElementById("stageMistakeBadge");
+      badge.classList.remove("hidden");
+      badge.textContent = `本關錯題警戒：${statusObj.wrong} / 3 題`;
+      badge.className = statusObj.wrong >= 2
+        ? "text-xs font-extrabold px-3 py-1 rounded-full bg-rose-500 text-white animate-pulse"
+        : "text-xs font-extrabold px-3 py-1 rounded-full bg-rose-500/30 border border-rose-300/40 text-rose-100";
+    }
+
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      state.selectedOption = null;
+      state.answeredCurrent = false;
+
+      document.getElementById("qCategory").textContent = `題型重點：${q.category}`;
+      document.getElementById("qCounter").textContent = `本關第 ${state.currentIndex + 1} / ${state.questions.length} 題`;
+      document.getElementById("qPrompt").textContent = q.prompt;
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.classList.add("hidden");
+      feedbackBox.className = "hidden rounded-2xl p-4 sm:p-5 mb-5 leading-relaxed text-sm sm:text-base";
+
+      document.getElementById("btnSubmitAnswer").classList.remove("hidden");
+      document.getElementById("btnNextQuestion").classList.add("hidden");
+
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+      const shuffledOptions = shuffle(q.options);
+
+      shuffledOptions.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-500 hover:bg-indigo-50/70 font-bold text-slate-800 text-base sm:text-lg transition cursor-pointer";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (state.answeredCurrent) return;
+          Array.from(container.children).forEach(b => {
+            b.classList.remove("border-indigo-600", "bg-indigo-100", "text-indigo-950");
+            b.classList.add("border-slate-200", "bg-white");
+          });
+          btn.classList.remove("border-slate-200", "bg-white");
+          btn.classList.add("border-indigo-600", "bg-indigo-100", "text-indigo-950");
+          state.selectedOption = opt;
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function submitCurrentAnswer() {
+      if (!state.selectedOption) {
+        showCustomToast("尚未選擇答案", "請先點選一個選項再按確認送出喔！", "👆");
+        return;
+      }
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const q = state.questions[state.currentIndex];
+      const isCorrect = state.selectedOption === q.answer;
+
+      const container = document.getElementById("optionsContainer");
+      Array.from(container.children).forEach(btn => {
+        btn.disabled = true;
+        btn.classList.remove("hover:border-indigo-500", "hover:bg-indigo-50/70");
+        if (btn.textContent === q.answer) {
+          btn.classList.remove("border-slate-200", "bg-white", "border-indigo-600", "bg-indigo-100");
+          btn.classList.add("border-emerald-500", "bg-emerald-100", "text-emerald-950");
+        } else if (btn.textContent === state.selectedOption && !isCorrect) {
+          btn.classList.remove("border-indigo-600", "bg-indigo-100");
+          btn.classList.add("border-rose-500", "bg-rose-100", "text-rose-950");
+        }
+      });
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.classList.remove("hidden");
+
+      if (state.mode === "OFFICIAL") {
+        state.officialResults.push({
+          stageIndex: state.currentStageIndex,
+          question: q,
+          userAnswer: state.selectedOption,
+          isCorrect
+        });
+
+        const statusObj = state.stageStatuses[state.currentStageIndex];
+        if (isCorrect) {
+          statusObj.correct++;
+          feedbackBox.classList.add("bg-emerald-50", "border-2", "border-emerald-300", "text-emerald-950");
+          feedbackBox.innerHTML = `🎉 <strong>答對了！總分 +5 分</strong><br>${q.explanation}`;
+        } else {
+          statusObj.wrong++;
+          feedbackBox.classList.add("bg-rose-50", "border-2", "border-rose-300", "text-rose-950");
+          feedbackBox.innerHTML = `⚠️ <strong>答錯了！（本關已錯 ${statusObj.wrong} / 3 題，已收入錯題修復區）</strong><br>正確答案是：<strong>${q.answer}</strong><br>${q.explanation}`;
+        }
+        updateStageHeaderUI();
+
+        document.getElementById("btnSubmitAnswer").classList.add("hidden");
+        const nextBtn = document.getElementById("btnNextQuestion");
+        nextBtn.classList.remove("hidden");
+
+        if (statusObj.wrong >= 3) {
+          nextBtn.textContent = "🚨 本關已錯滿 3 題（救援失敗），查看本關結果 ➡️";
+        } else if (state.currentIndex + 1 < state.questions.length) {
+          nextBtn.textContent = "繼續本關下一題 ➡️";
+        } else {
+          nextBtn.textContent = "查看本關營救結果 🏁";
+        }
+      } else if (state.mode === "WRONG_REVIEW") {
+        if (isCorrect) {
+          feedbackBox.classList.add("bg-emerald-50", "border-2", "border-emerald-300", "text-emerald-950");
+          feedbackBox.innerHTML = `✅ <strong>修復成功！你已經學會這題了！</strong><br>${q.explanation}`;
+          state.wrongQueue = state.wrongQueue.filter(item => item.id !== q.id);
+        } else {
+          feedbackBox.classList.add("bg-rose-50", "border-2", "border-rose-300", "text-rose-950");
+          feedbackBox.innerHTML = `❌ <strong>還是有點小卡關喔！</strong><br>正確答案是：<strong>${q.answer}</strong><br>請仔細看解析，稍後這題會再出現一次讓你重新挑戰：<br>${q.explanation}`;
+        }
+        document.getElementById("btnSubmitAnswer").classList.add("hidden");
+        const nextBtn = document.getElementById("btnNextQuestion");
+        nextBtn.classList.remove("hidden");
+        nextBtn.textContent = (state.currentIndex + 1 < state.questions.length) ? "繼續修復下一題 ➡️" : "查看錯題修復結果 🏁";
+      } else if (state.mode === "HIDDEN") {
+        if (isCorrect) {
+          state.hiddenCorrect++;
+          feedbackBox.classList.add("bg-emerald-50", "border-2", "border-emerald-300", "text-emerald-950");
+          feedbackBox.innerHTML = `🔥 <strong>特訓過關！</strong><br>${q.explanation}`;
+        } else {
+          feedbackBox.classList.add("bg-rose-50", "border-2", "border-rose-300", "text-rose-950");
+          feedbackBox.innerHTML = `💡 <strong>特訓提醒：</strong>正確答案是 <strong>${q.answer}</strong><br>${q.explanation}`;
+        }
+        document.getElementById("btnSubmitAnswer").classList.add("hidden");
+        const nextBtn = document.getElementById("btnNextQuestion");
+        nextBtn.classList.remove("hidden");
+        nextBtn.textContent = (state.currentIndex + 1 < state.questions.length) ? "繼續特訓下一題 ➡️" : "查看隱藏關卡成績 🏁";
+      }
+    }
+
+    function goNextQuestion() {
+      if (state.mode === "OFFICIAL") {
+        const statusObj = state.stageStatuses[state.currentStageIndex];
+        if (statusObj.wrong >= 3) {
+          statusObj.status = "FAILED";
+          renderCharacterRoster();
+          showStageSummaryScreen(false);
+          return;
+        }
+        state.currentIndex++;
+        if (state.currentIndex < state.questions.length) {
+          renderQuestion();
+          return;
+        }
+        statusObj.status = "RESCUED";
+        renderCharacterRoster();
+        showStageSummaryScreen(true);
+        return;
+      }
+
+      state.currentIndex++;
+      if (state.currentIndex < state.questions.length) {
+        renderQuestion();
+        return;
+      }
+      if (state.mode === "WRONG_REVIEW") {
+        finishWrongReviewRound();
+      } else if (state.mode === "HIDDEN") {
+        finishHiddenChallenge();
+      }
+    }
+
+    function showStageSummaryScreen(isRescued) {
+      const stage = STAGES[state.currentStageIndex];
+      const statusObj = state.stageStatuses[state.currentStageIndex];
+      switchScreen("screenStageSummary");
+
+      document.getElementById("stageSummaryEmoji").textContent = isRescued ? `🎉${stage.characterEmoji}✨` : `🚨${stage.characterEmoji}💔`;
+      document.getElementById("stageSummaryTitle").textContent = isRescued
+        ? `營救成功！你成功救出了「${stage.characterName}」！`
+        : `救援失敗！「${stage.characterName}」被比例力場鎖住了…`;
+
+      document.getElementById("stageSummaryDesc").innerHTML = isRescued
+        ? `你在<strong>${stage.fullTitle}</strong>答對了 <strong>${statusObj.correct}</strong> 題（僅錯 ${statusObj.wrong} 題），能量封印順利解除！`
+        : `你在<strong>${stage.fullTitle}</strong>累計答錯達 <strong>${statusObj.wrong} 題</strong>（超過本關容許上限），本關無法重考，只能繼續前往下一關營救其他夥伴！`;
+
+      const nextBtn = document.getElementById("btnProceedNextStage");
+      if (state.currentStageIndex + 1 < STAGES.length) {
+        const nextStage = STAGES[state.currentStageIndex + 1];
+        nextBtn.textContent = `只能往下一關前進：前往第 ${state.currentStageIndex + 2} 關營救「${nextStage.characterName}」 ➡️`;
+      } else {
+        nextBtn.textContent = "🏁 四大關卡全部結束！查看正式總成績並回傳老師";
+      }
+    }
+
+    function proceedAfterStageSummary() {
+      if (state.currentStageIndex + 1 < STAGES.length) {
+        beginStage(state.currentStageIndex + 1);
+      } else {
+        finishOfficialMission();
+      }
+    }
+
+    function finishOfficialMission() {
+      const durationSec = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+      const correctCount = state.officialResults.filter(r => r.isCorrect).length;
+      const score = correctCount * 5;
+      const wrongItems = state.officialResults.filter(r => !r.isCorrect).map(r => r.question);
+      state.wrongQueue = [...wrongItems];
+
+      const record = {
+        student: state.student,
+        completed: true,
+        score,
+        correctCount,
+        durationSec,
+        stageStatuses: state.stageStatuses,
+        officialResults: state.officialResults,
+        wrongCleared: wrongItems.length === 0
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+      } catch (e) {}
+
+      sendScoreToGoogleSheet(record);
+      showResultScreen(score, correctCount, durationSec, false);
+    }
+
+    function sendScoreToGoogleSheet(record) {
+      const statusBox = document.getElementById("syncStatusBox");
+      const rescuedCount = record.stageStatuses.filter(s => s.status === "RESCUED").length;
+      const stageDetail = record.stageStatuses
+        .map((s, idx) => `第${idx + 1}關(${STAGES[idx].characterName}):${s.status === "RESCUED" ? "成功" : "失敗"}(對${s.correct}/錯${s.wrong})`)
+        .join(" | ") + ` | 總耗時:${record.durationSec}秒`;
+      const wrongIds = record.officialResults.filter(r => !r.isCorrect).map(r => r.question.id).join(", ") || "全對";
+
+      if (TEACHER_CONFIG.MODE === "GAS" && TEACHER_CONFIG.APPS_SCRIPT_URL) {
+        fetch(TEACHER_CONFIG.APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            className: record.student.className,
+            seatNo: record.student.seatNo,
+            studentName: record.student.studentName,
+            score: record.score,
+            rescuedCount,
+            durationSec: record.durationSec,
+            stageDetail,
+            wrongIds
+          })
+        })
+          .then(() => {
+            statusBox.className = "rounded-2xl p-3.5 text-center font-bold text-sm mb-6 bg-emerald-100 text-emerald-900 border border-emerald-300";
+            statusBox.textContent = "✅ 第一次正式救援成績與各關營救紀錄已自動寫入老師的 Google 試算表！";
+          })
+          .catch(() => {
+            statusBox.className = "rounded-2xl p-3.5 text-center font-bold text-sm mb-6 bg-amber-100 text-amber-900 border border-amber-300";
+            statusBox.textContent = "⚠️ 網路連線不穩，請截圖此結算畫面回傳給老師！";
+          });
+        return;
+      }
+
+      if (TEACHER_CONFIG.MODE === "FORM" && TEACHER_CONFIG.GOOGLE_FORM_ACTION) {
+        const formData = new FormData();
+        formData.append(TEACHER_CONFIG.FIELDS.className, record.student.className);
+        formData.append(TEACHER_CONFIG.FIELDS.seatNo, record.student.seatNo);
+        formData.append(TEACHER_CONFIG.FIELDS.studentName, record.student.studentName);
+        formData.append(TEACHER_CONFIG.FIELDS.score, record.score);
+        formData.append(TEACHER_CONFIG.FIELDS.stageDetail, stageDetail);
+        formData.append(TEACHER_CONFIG.FIELDS.wrongIds, wrongIds);
+
+        fetch(TEACHER_CONFIG.GOOGLE_FORM_ACTION, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData
+        })
+          .then(() => {
+            statusBox.className = "rounded-2xl p-3.5 text-center font-bold text-sm mb-6 bg-emerald-100 text-emerald-900 border border-emerald-300";
+            statusBox.textContent = "✅ 第一次正式救援成績已成功回傳至老師的 Google 表單試算表！";
+          })
+          .catch(() => {
+            statusBox.className = "rounded-2xl p-3.5 text-center font-bold text-sm mb-6 bg-amber-100 text-amber-900 border border-amber-300";
+            statusBox.textContent = "⚠️ 網路連線不穩，請截圖此結算畫面傳給老師！";
+          });
+        return;
+      }
+
+      statusBox.className = "rounded-2xl p-3.5 text-center font-bold text-sm mb-6 bg-amber-100 text-amber-900 border border-amber-300";
+      statusBox.textContent = "⚠️ 老師尚未綁定試算表網址（本機成績已鎖定保存，請依老師指示回報分數）。";
+    }
+
+    function showResultScreen(score, correctCount, durationSec, isRestored) {
+      switchScreen("screenResult");
+      document.getElementById("finalScore").textContent = score;
+      const rescuedCount = state.stageStatuses.filter(s => s.status === "RESCUED").length;
+      document.getElementById("statRescued").textContent = `救出角色：${rescuedCount} / 4 位`;
+      document.getElementById("statCorrect").textContent = `總答對：${correctCount} / 20 題`;
+      document.getElementById("statTime").textContent = `耗時：${durationSec} 秒`;
+      document.getElementById("stageMistakeBadge").classList.add("hidden");
+
+      const breakdownBox = document.getElementById("stageBreakdownBox");
+      breakdownBox.innerHTML = "";
+      STAGES.forEach((st, idx) => {
+        const sObj = state.stageStatuses[idx];
+        const ok = sObj.status === "RESCUED";
+        const card = document.createElement("div");
+        card.className = ok
+          ? "rounded-2xl p-3.5 bg-emerald-50 border border-emerald-200 flex items-center justify-between"
+          : "rounded-2xl p-3.5 bg-rose-50 border border-rose-200 flex items-center justify-between";
+        card.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">${st.characterEmoji}</span>
+            <div>
+              <div class="font-black text-slate-900 text-sm">${st.shortTitle}</div>
+              <div class="text-xs font-semibold text-slate-600">營救 ${st.characterName}（答對 ${sObj.correct} / 錯 ${sObj.wrong}）</div>
+            </div>
+          </div>
+          <span class="text-xs font-black px-2.5 py-1 rounded-full ${ok ? "bg-emerald-500 text-white" : "bg-rose-500 text-white"}">
+            ${ok ? "營救成功" : "救援失敗"}
+          </span>
+        `;
+        breakdownBox.appendChild(card);
+      });
+
+      if (isRestored) {
+        const statusBox = document.getElementById("syncStatusBox");
+        statusBox.className = "rounded-2xl p-3.5 text-center font-bold text-sm mb-6 bg-indigo-100 text-indigo-900 border border-indigo-300";
+        statusBox.textContent = "🔒 你已完成正式作答並鎖定身分，以下為你的正式救援成績紀錄。";
+      }
+
+      if (state.wrongQueue.length > 0) {
+        document.getElementById("modeBadge").textContent = "🔧 錯題修復階段";
+        document.getElementById("stageTitle").textContent = "進入記憶修復室：把答錯的題目重新答對學會！";
+        document.getElementById("stageSubtitle").textContent = `還有 ${state.wrongQueue.length} 題待修復，全部學會後即可解鎖 6 題隱藏練習關卡！`;
+
+        document.getElementById("wrongGateSection").classList.remove("hidden");
+        document.getElementById("wrongCountText").textContent = state.wrongQueue.length;
+        document.getElementById("bonusUnlockSection").classList.add("hidden");
+      } else {
+        document.getElementById("modeBadge").textContent = "🌟 隱藏關卡已解鎖";
+        document.getElementById("stageTitle").textContent = "所有錯題皆已學會！隱藏練習關卡已開放！";
+        document.getElementById("stageSubtitle").textContent = "隨時可啟動 6 題跨題型隱藏特訓關卡，每次挑戰都會換新題目！";
+
+        document.getElementById("wrongGateSection").classList.add("hidden");
+        document.getElementById("bonusUnlockSection").classList.remove("hidden");
+      }
+    }
+
+    function startWrongReview() {
+      state.mode = "WRONG_REVIEW";
+      state.questions = shuffle(state.wrongQueue);
+      state.currentIndex = 0;
+
+      document.getElementById("modeBadge").textContent = "🔧 錯題修復區（必須全部答對）";
+      document.getElementById("stageTitle").textContent = "錯題修復中：把每一題都真正弄懂！";
+      document.getElementById("stageSubtitle").textContent = `剩餘 ${state.wrongQueue.length} 題待修復，全部答對就能解鎖隱藏關卡！`;
+      document.getElementById("stageMistakeBadge").classList.add("hidden");
+
+      switchScreen("screenQuiz");
+      renderQuestion();
+    }
+
+    function finishWrongReviewRound() {
+      if (state.wrongQueue.length > 0) {
+        showCustomToast(
+          "還有題目未修復喔！",
+          `目前還有 ${state.wrongQueue.length} 題沒有答對，系統將為你重新出題，直到每一題都學會為止！`,
+          "🔧"
+        );
+        startWrongReview();
+        return;
+      }
+
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        saved.wrongCleared = true;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      } catch (e) {}
+
+      showCustomToast(
+        "錯題全數學會了！",
+        "太棒了！你已經把所有錯題都徹底弄懂，正式解鎖「隱藏練習關卡（6題）」！",
+        "🎉"
+      );
+      showResultScreen(saved.score || 0, saved.correctCount || 0, saved.durationSec || 0, true);
+    }
+
+    function restoreLockedRecord(saved) {
+      state.student = saved.student;
+      state.officialResults = saved.officialResults || [];
+      state.stageStatuses = saved.stageStatuses || STAGES.map(() => ({ status: "RESCUED", correct: 5, wrong: 0 }));
+      updateHeaderStudent();
+      renderCharacterRoster();
+
+      const wrongItems = state.officialResults.filter(r => !r.isCorrect).map(r => r.question);
+      const clearedWrong = saved.wrongCleared === true || wrongItems.length === 0;
+      state.wrongQueue = clearedWrong ? [] : wrongItems;
+
+      showResultScreen(saved.score, saved.correctCount, saved.durationSec, true);
+    }
+
+    function startHiddenChallenge() {
+      state.mode = "HIDDEN";
+      state.hiddenRound++;
+
+      const officialIds = new Set(state.officialResults.map(r => r.question.id));
+      const usedSet = new Set(state.usedHiddenIds);
+
+      let pool = QUESTION_BANK.filter(q => !officialIds.has(q.id) && !usedSet.has(q.id));
+      if (pool.length < 6) {
+        const extra = QUESTION_BANK.filter(q => !usedSet.has(q.id) && !pool.some(p => p.id === q.id));
+        pool = pool.concat(shuffle(extra));
+      }
+
+      let selected = shuffle(pool).slice(0, 6);
+      if (selected.length < 6) {
+        state.usedHiddenIds = [];
+        const fallback = shuffle(QUESTION_BANK).filter(q => !selected.some(s => s.id === q.id));
+        selected = selected.concat(fallback.slice(0, 6 - selected.length));
+      }
+
+      selected.forEach(q => {
+        if (!state.usedHiddenIds.includes(q.id)) {
+          state.usedHiddenIds.push(q.id);
+        }
+      });
+
+      state.questions = selected;
+      state.currentIndex = 0;
+      state.hiddenCorrect = 0;
+
+      document.getElementById("modeBadge").textContent = `🔥 隱藏練習關卡 第 ${state.hiddenRound} 輪（6題特訓）`;
+      document.getElementById("stageTitle").textContent = "隱藏特訓關卡：跨題型綜合挑戰！";
+      document.getElementById("stageSubtitle").textContent = `第 ${state.hiddenRound} 輪已更換新題目，挑戰拿下滿分吧！`;
+      document.getElementById("stageMistakeBadge").classList.add("hidden");
+
+      switchScreen("screenQuiz");
+      renderQuestion();
+    }
+
+    function finishHiddenChallenge() {
+      const hiddenScore = Math.round((state.hiddenCorrect / 6) * 100);
+      switchScreen("screenResult");
+      document.getElementById("wrongGateSection").classList.add("hidden");
+      document.getElementById("bonusUnlockSection").classList.add("hidden");
+      document.getElementById("hiddenSummarySection").classList.remove("hidden");
+      document.getElementById("hiddenScoreText").textContent = hiddenScore;
+      document.getElementById("hiddenCorrectText").textContent = state.hiddenCorrect;
+
+      const remaining = Math.max(0, QUESTION_BANK.length - state.usedHiddenIds.length);
+      document.getElementById("poolStatusText").textContent =
+        remaining > 0
+          ? `題庫尚有 ${remaining} 道尚未在隱藏關卡挑戰過的全新題目，點擊下方按鈕會自動換新題！`
+          : "48 題題庫已全部挑戰完畢！再次挑戰將重新洗牌出題。";
+    }
+  </script>
+</body>
+</html>
